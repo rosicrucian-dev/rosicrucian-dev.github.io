@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumbs, HOME } from '@/components/Breadcrumbs'
-import { PreviouslyPublished } from '@/components/PreviouslyPublished'
+import {
+  PreviouslyPublished,
+  ReadOnTheWeb,
+} from '@/components/PreviouslyPublished'
 import { catalogFor, type CatalogEntry } from '@/lib/books-catalog'
 import {
   BOOKS,
@@ -151,9 +154,14 @@ export default async function BookPage({
       <p className="text-lg/8 text-olive-700 dark:text-olive-400">
         {book.author}
       </p>
-      <PreviouslyPublished
+      <ReadOnTheWeb
         book={book}
         className="mt-2 text-base/7 text-olive-700 dark:text-olive-400"
+        linkClassName={link}
+      />
+      <PreviouslyPublished
+        book={book}
+        className="text-base/7 text-olive-700 dark:text-olive-400"
         linkClassName={link}
       />
 
@@ -174,15 +182,6 @@ export default async function BookPage({
           Source
         </a>
       </p>
-      {book.site && (
-        <p className="text-base/8 text-olive-700 dark:text-olive-400">
-          Also on the web at{' '}
-          <a href={book.site.url} className={link}>
-            {book.site.name}
-          </a>
-          .
-        </p>
-      )}
 
       {details.length > 0 && (
         <dl className="mt-12 grid grid-cols-1 gap-x-6 gap-y-3 text-base/7 sm:grid-cols-[auto_1fr]">

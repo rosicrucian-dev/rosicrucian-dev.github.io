@@ -31,3 +31,26 @@ export function PreviouslyPublished({
     </p>
   )
 }
+
+// "Read it on the web at agelesswisdom.school.": where the text can be read
+// as pages, not only as the PDFs.
+export function ReadOnTheWeb({
+  book,
+  className,
+  linkClassName,
+}: {
+  book: Book
+  className?: string
+  linkClassName?: string
+}) {
+  if (!book.site) return null
+  return (
+    <p className={className}>
+      Read it on the web at{' '}
+      <a href={book.site.url} className={linkClassName}>
+        {book.site.name}
+      </a>
+      .
+    </p>
+  )
+}

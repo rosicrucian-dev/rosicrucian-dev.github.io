@@ -106,6 +106,10 @@ export const BOOKS: Book[] = [
     // alone would pass for them (toolbox lists it the same way).
     subtitle: 'Original Edition',
     author: 'Paul Foster Case',
+    site: {
+      name: 'agelesswisdom.school',
+      url: 'https://agelesswisdom.school/true-and-invisible-rosicrucian-order/lesson-1/',
+    },
   },
 ]
 

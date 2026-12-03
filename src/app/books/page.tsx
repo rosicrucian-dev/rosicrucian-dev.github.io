@@ -10,7 +10,10 @@ import {
   sourceUrl,
 } from '@/lib/books'
 import { Breadcrumbs, HOME } from '@/components/Breadcrumbs'
-import { PreviouslyPublished } from '@/components/PreviouslyPublished'
+import {
+  PreviouslyPublished,
+  ReadOnTheWeb,
+} from '@/components/PreviouslyPublished'
 
 export const metadata: Metadata = {
   title: 'Books',
@@ -62,6 +65,11 @@ export default function Books() {
             <p className="text-base/8 text-olive-700 dark:text-olive-400">
               {book.author}
             </p>
+            <ReadOnTheWeb
+              book={book}
+              className="text-sm/6 text-olive-700 dark:text-olive-400"
+              linkClassName={link}
+            />
             <PreviouslyPublished
               book={book}
               className="text-sm/6 text-olive-700 dark:text-olive-400"
