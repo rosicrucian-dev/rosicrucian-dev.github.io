@@ -1,12 +1,33 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { type ReactNode } from 'react'
+
+// A link inside a description: the underline the Books page uses.
+const inline =
+  'underline decoration-olive-300 decoration-1 underline-offset-4 transition-colors hover:text-olive-950 hover:decoration-olive-700 dark:decoration-olive-700 dark:hover:text-white dark:hover:decoration-olive-300'
+
+// Toolbox's library sections linked by name, so a reader (and a search
+// engine) reaches each from here rather than only the toolbox's front page.
+const toolbox = (path: string, text: string) => (
+  <a href={`https://botatoolbox.org${path}`} className={inline}>
+    {text}
+  </a>
+)
 
 const projects: SiteLink[] = [
   {
     name: 'BOTA Toolbox',
     href: 'https://botatoolbox.org',
-    description:
-      'An unofficial set of advanced tools for members of the Builders of the Adytum.',
+    description: (
+      <>
+        An unofficial set of advanced tools for members of the Builders of the
+        Adytum, including a library of{' '}
+        {toolbox('/archive/', 'archival documents')},{' '}
+        {toolbox('/books/', 'books')},{' '}
+        {toolbox('/recordings/', 'lecture recordings')}, and{' '}
+        {toolbox('/texts/', 'texts')}.
+      </>
+    ),
   },
   {
     name: 'The School of Ageless Wisdom',
@@ -54,7 +75,7 @@ const tools: SiteLink[] = [
 interface SiteLink {
   name: string
   href: string
-  description: string
+  description: ReactNode
 }
 
 function LinkSection({ title, links }: { title: string; links: SiteLink[] }) {
