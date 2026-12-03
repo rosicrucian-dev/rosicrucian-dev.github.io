@@ -76,6 +76,16 @@ export const BOOKS: Book[] = [
     author: 'Paul Foster Case',
     site: { name: 'agelesswisdom.school', url: 'https://agelesswisdom.school' },
   },
+  {
+    file: 'true-and-invisible-rosicrucian-order-1927',
+    folder: 'true-and-invisible-rosicrucian-order/1927',
+    title: 'The True and Invisible Rosicrucian Order',
+    // Not the book's own subtitle: the 1927 first edition is a different
+    // text from the enlarged editions that kept the name, and the title
+    // alone would pass for them (toolbox lists it the same way).
+    subtitle: 'Original Edition',
+    author: 'Paul Foster Case',
+  },
 ]
 
 /** The book's page on this site, /books/<work>/: the work's name in the

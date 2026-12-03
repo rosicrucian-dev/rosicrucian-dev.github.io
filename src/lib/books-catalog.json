@@ -724,6 +724,102 @@
             }
           ]
         }
+      ],
+      "volumes": [
+        {
+          "name": "occult-fundamentals-and-spiritual-unfoldment",
+          "printedAs": "Occult Fundamentals and Spiritual Unfoldment",
+          "subtitle": "Sections A and B",
+          "parts": [
+            "section-a",
+            "section-b"
+          ],
+          "pdfs": {
+            "print": "occult-fundamentals-and-spiritual-unfoldment.pdf",
+            "screen": "occult-fundamentals-and-spiritual-unfoldment-screen.pdf"
+          }
+        },
+        {
+          "name": "esoteric-secrets-of-meditation-and-magic",
+          "printedAs": "Esoteric Secrets of Meditation and Magic",
+          "subtitle": "Sections C and D",
+          "parts": [
+            "section-c",
+            "section-d"
+          ],
+          "pdfs": {
+            "print": "esoteric-secrets-of-meditation-and-magic.pdf",
+            "screen": "esoteric-secrets-of-meditation-and-magic-screen.pdf"
+          }
+        },
+        {
+          "name": "wisdom-of-tarot",
+          "printedAs": "Wisdom of Tarot",
+          "subtitle": "Tarot Instruction – First Section",
+          "parts": [
+            "section-first"
+          ],
+          "pdfs": {
+            "print": "wisdom-of-tarot.pdf",
+            "screen": "wisdom-of-tarot-screen.pdf"
+          }
+        },
+        {
+          "name": "tarot-revelations",
+          "printedAs": "Tarot Revelations",
+          "subtitle": "Tarot Instruction – Second Section",
+          "parts": [
+            "section-second"
+          ],
+          "pdfs": {
+            "print": "tarot-revelations.pdf",
+            "screen": "tarot-revelations-screen.pdf"
+          }
+        },
+        {
+          "name": "hermetic-alchemy",
+          "printedAs": "Hermetic Alchemy",
+          "subtitle": "Hermetic Science and Practice",
+          "parts": [
+            "hermetic-alchemy"
+          ],
+          "pdfs": {
+            "print": "hermetic-alchemy.pdf",
+            "screen": "hermetic-alchemy-screen.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "work": "true-and-invisible-rosicrucian-order",
+      "edition": "1927",
+      "pdfs": {
+        "print": "true-and-invisible-rosicrucian-order-1927.pdf",
+        "screen": "true-and-invisible-rosicrucian-order-1927-screen.pdf"
+      },
+      "title": "The True and Invisible Rosicrucian Order",
+      "author": "Paul Case",
+      "imprint": "The Frances Bacon Library, Claremont, California, 1927",
+      "editionNote": "The first edition, 1927",
+      "language": "English",
+      "publisher": "Rosicrucian Developers",
+      "published": 2026,
+      "publicDomain": true,
+      "parts": [
+        {
+          "entries": [
+            {
+              "label": "Lesson 1",
+              "heading": "The True and Invisible Rosicrucian Order; An Examination of the Rosicrucian Allegory, Philosophy, and Grades."
+            },
+            {
+              "label": "Lesson 2"
+            },
+            {
+              "label": "Lesson 3"
+            }
+          ]
+        }
       ]
     }
   ]
