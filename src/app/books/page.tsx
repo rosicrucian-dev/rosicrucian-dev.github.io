@@ -10,6 +10,7 @@ import {
   sourceUrl,
 } from '@/lib/books'
 import { Breadcrumbs, HOME } from '@/components/Breadcrumbs'
+import { PreviouslyPublished } from '@/components/PreviouslyPublished'
 
 export const metadata: Metadata = {
   title: 'Books',
@@ -61,6 +62,11 @@ export default function Books() {
             <p className="text-base/8 text-olive-700 dark:text-olive-400">
               {book.author}
             </p>
+            <PreviouslyPublished
+              book={book}
+              className="text-sm/6 text-olive-700 dark:text-olive-400"
+              linkClassName={link}
+            />
             <p className="text-sm/8 font-medium text-olive-700 dark:text-olive-400">
               <a href={screenPdfUrl(book)} className={link}>
                 PDF for screens

@@ -24,7 +24,15 @@ export interface Book {
   collection?: true
   /** Where the text can also be read as a website. */
   site?: { name: string; url: string }
+  /** The titles it was published under before, each where it can be read
+   *  under that title: the names it is searched for by. */
+  previously?: ReadonlyArray<{ title: string; url: string }>
 }
+
+const volume = (title: string, slug: string) => ({
+  title,
+  url: `https://agelesswisdom.school/books/${slug}/`,
+})
 
 export const BOOKS: Book[] = [
   {
@@ -75,6 +83,19 @@ export const BOOKS: Book[] = [
     title: 'The School of Ageless Wisdom',
     author: 'Paul Foster Case',
     site: { name: 'agelesswisdom.school', url: 'https://agelesswisdom.school' },
+    previously: [
+      volume(
+        'Occult Fundamentals and Spiritual Unfoldment',
+        'occult-fundamentals-and-spiritual-unfoldment',
+      ),
+      volume(
+        'Esoteric Secrets of Meditation and Magic',
+        'esoteric-secrets-of-meditation-and-magic',
+      ),
+      volume('Wisdom of Tarot', 'wisdom-of-tarot'),
+      volume('Tarot Revelations', 'tarot-revelations'),
+      volume('Hermetic Alchemy', 'hermetic-alchemy'),
+    ],
   },
   {
     file: 'true-and-invisible-rosicrucian-order-1927',

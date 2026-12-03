@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumbs, HOME } from '@/components/Breadcrumbs'
+import { PreviouslyPublished } from '@/components/PreviouslyPublished'
 import { catalogFor, type CatalogEntry } from '@/lib/books-catalog'
 import {
   BOOKS,
@@ -79,6 +80,14 @@ function structuredData(book: Book) {
       author: { '@type': 'Person', name: book.author },
     }),
     ...(entry.editionNote && { bookEdition: entry.editionNote }),
+    // Its earlier printings, each a page of its own on agelesswisdom.school.
+    ...(book.previously && {
+      hasPart: book.previously.map((v) => ({
+        '@type': 'Book',
+        name: v.title,
+        url: v.url,
+      })),
+    }),
     inLanguage: entry.language === 'English' ? 'en' : entry.language,
     isAccessibleForFree: true,
     ...(entry.publicDomain && {
@@ -142,6 +151,11 @@ export default async function BookPage({
       <p className="text-lg/8 text-olive-700 dark:text-olive-400">
         {book.author}
       </p>
+      <PreviouslyPublished
+        book={book}
+        className="mt-2 text-base/7 text-olive-700 dark:text-olive-400"
+        linkClassName={link}
+      />
 
       <p className="mt-8 text-base/8 font-medium text-olive-700 dark:text-olive-400">
         <a href={screenPdfUrl(book)} className={link}>
