@@ -2,10 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Breadcrumbs, HOME } from '@/components/Breadcrumbs'
-import {
-  PreviouslyPublished,
-  ReadOnTheWeb,
-} from '@/components/PreviouslyPublished'
+import { BookNote } from '@/components/BookNote'
 import { catalogFor, type CatalogEntry } from '@/lib/books-catalog'
 import {
   BOOKS,
@@ -154,14 +151,9 @@ export default async function BookPage({
       <p className="text-lg/8 text-olive-700 dark:text-olive-400">
         {book.author}
       </p>
-      <ReadOnTheWeb
+      <BookNote
         book={book}
         className="mt-2 text-base/7 text-olive-700 dark:text-olive-400"
-        linkClassName={link}
-      />
-      <PreviouslyPublished
-        book={book}
-        className="text-base/7 text-olive-700 dark:text-olive-400"
         linkClassName={link}
       />
 
